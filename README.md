@@ -1,40 +1,20 @@
-## Tailwind CSS em produção
+# To-Do List App (PHP + MySQL)
 
-Para usar Tailwind CSS em produção:
+Aplicativo acadêmico de Lista de Tarefas e Notas. Backend em PHP 8+, banco MySQL, frontend em HTML/CSS/JS. API RESTful JSON. Pronto para rodar em XAMPP/Apache.
 
-1. Instale Tailwind via npm:
-	```sh
-	npm install -D tailwindcss
-	npx tailwindcss init
-	```
-2. Crie um arquivo `input.css` com:
-	```css
-	@tailwind base;
-	@tailwind components;
-	@tailwind utilities;
-	```
-3. Compile para `public/styles.css`:
-	```sh
-	npx tailwindcss -i ./input.css -o ./public/styles.css --minify
-	```
-4. Remova o `<script src="https://cdn.tailwindcss.com">` do HTML e use `<link href="/public/styles.css" rel="stylesheet">`.
 
-Veja mais em: https://tailwindcss.com/docs/installation
-# To-Do List App (PHP + MySQL + Tailwind)
 
-Aplicativo simples de Lista de Tarefas para trabalho acadêmico. Backend em PHP 8+, banco MySQL, frontend em HTML/CSS/JS com Tailwind CDN. API RESTful JSON.
+## Como executar localmente (XAMPP/Apache)
 
-## Como executar localmente
-
-1. **Requisitos:** PHP 8+, MySQL
-2. **Crie o banco e tabela:**
+1. **Requisitos:** PHP 8+, MySQL, XAMPP/Apache
+2. Coloque o projeto em `htdocs/ToDoList`
+3. Crie o banco e tabela:
 	```sql
 	CREATE DATABASE todo_db;
 	USE todo_db;
 	SOURCE database/schema.mysql.sql;
 	```
-3. **Configure conexão MySQL:**
-	Edite `api/tasks.php` e defina as credenciais:
+4. Configure conexão MySQL em `api/tasks.php`:
 	```php
 	$config = [
 	  'host' => 'localhost',
@@ -44,16 +24,13 @@ Aplicativo simples de Lista de Tarefas para trabalho acadêmico. Backend em PHP 
 	];
 	$model = new TaskModel($config);
 	```
-4. **Execute a migration:**
+5. Execute a migration:
 	```sh
 	php database/migrate.php
 	```
-5. **Inicie o servidor PHP:**
-	```sh
-	php -S localhost:8000 -t public
-	```
-6. **Acesse o app:**
-	Abra [http://localhost:8000](http://localhost:8000) no navegador.
+6. Acesse o app em: [http://localhost/ToDoList/](http://localhost/ToDoList/)
+
+## Estrutura do projeto
 
 ## Deploy em servidor Apache
 
@@ -65,22 +42,32 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ /public/index.html [L]
 ```
 
+
 ## Estrutura do projeto
 
 ```
 /database/schema.mysql.sql   # Schema MySQL
 /database/migrate.php        # Migration MySQL
-/public/index.html           # Frontend
-/public/app.js               # JS do cliente
+/public/index.html           # Tela principal (Notas)
+/public/app.js               # JS da tela de notas
 /public/favicon.ico          # Ícone
 /api/index.php               # Roteador simples
 /api/tasks.php               # API REST
 /src/Database.php            # Classe de conexão PDO
 /src/TaskModel.php           # Model de tarefas
-/.htaccess                   # Redirecionamento Apache
+/.htaccess                   # Redirecionamento Apache para SPA
 /tests/curl_examples.txt     # Exemplos de uso da API
 ```
-## Endpoints da API
+
+
+## Funcionalidades
+
+- Tela de Notas: lista notas atuais e permite inserir novas (armazenadas localmente no navegador)
+- Estrutura robusta para To-Do (backend PHP + MySQL, API REST pronta para integração)
+- Pronto para XAMPP/Apache com .htaccess configurado
+
+
+## Endpoints da API (To-Do)
 
 - `GET /api/tasks` — Lista todas as tarefas
 - `GET /api/tasks/{id}` — Retorna tarefa específica
@@ -105,7 +92,9 @@ Ou, em caso de erro:
 ```
 - [x] Banco MySQL criado e versionado
 - Persistência em MySQL
-## Testes com curl
+
+
+## Testes com curl (To-Do)
 
 Veja exemplos em `/tests/curl_examples.txt`:
 
@@ -116,6 +105,8 @@ curl -X PATCH http://localhost:8000/api/tasks/1/toggle
 curl -X DELETE http://localhost:8000/api/tasks/1
 ```
 
+
+
 ## Possíveis melhorias
 
 - Filtro: mostrar só "Ativas" / "Concluídas" / "Todas"
@@ -124,7 +115,15 @@ curl -X DELETE http://localhost:8000/api/tasks/1
 - Login/autenticação
 - Testes unitários PHP (PHPUnit)
 
+
+
 ## Observações
+
+- Commit robusto: `feat: estrutura robusta, correções de .htaccess, tela de notas, integração XAMPP, instruções README atualizadas, correção de JS e rotas`
+- Use commits curtos e descritivos
+- Branch principal: `main`
+- Não exponha erros sensíveis na API
+- Projeto pronto para entrega no Classroom
 
 - Use commits curtos e descritivos (ex: `feat(api): create tasks endpoints`)
 - Branch principal: `main`
