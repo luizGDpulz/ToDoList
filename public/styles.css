@@ -1,0 +1,7 @@
+/* Tailwind CSS - build e inclua este arquivo em produção */
+/* Gere com: npx tailwindcss -i ./input.css -o ./public/styles.css --minify */
+/* Exemplo de input.css:
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*/

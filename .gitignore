@@ -1,0 +1,9 @@
+# Ignore SQLite database
+/database/*.db
+# Ignore vendor if composer is used
+/vendor/
+# Ignore node_modules if any
+/node_modules/
+# Ignore OS files
+.DS_Store
+Thumbs.db

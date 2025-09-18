@@ -1,0 +1,19 @@
+# Testes de API via curl
+
+# Criar tarefa
+curl -X POST http://localhost:8000/api/tasks -H "Content-Type: application/json" -d '{"title":"Teste","description":"Primeira tarefa"}'
+
+# Listar tarefas
+curl http://localhost:8000/api/tasks
+
+# Obter tarefa específica
+curl http://localhost:8000/api/tasks/1
+
+# Atualizar tarefa
+curl -X PUT http://localhost:8000/api/tasks/1 -H "Content-Type: application/json" -d '{"title":"Novo título","description":"Nova descrição"}'
+
+# Alternar conclusão
+curl -X PATCH http://localhost:8000/api/tasks/1/toggle
+
+# Excluir tarefa
+curl -X DELETE http://localhost:8000/api/tasks/1
